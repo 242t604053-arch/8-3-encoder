@@ -1,0 +1,83 @@
+`timescale 1ns/1ps
+
+module encoder_8to3_tb;
+
+    reg  [7:0] D;
+    wire [2:0] Y;
+
+    // Instantiate the DUT
+    encoder_8to3 DUT (
+        .D(D),
+        .Y(Y)
+    );
+
+    initial begin
+
+        // Create waveform file
+        $dumpfile("simulation/encoder_8to3.vcd");
+        $dumpvars(0, encoder_8to3_tb);
+
+        $display("======================================");
+        $display("       8-to-3 Encoder Testbench       ");
+        $display("======================================");
+        $display(" Time   Input       Output");
+        $display("--------------------------------------");
+
+        // Test D0
+        D = 8'b00000001;
+        #10;
+        $display(" %0t    %b     %b", $time, D, Y);
+
+        // Test D1
+        D = 8'b00000010;
+        #10;
+        $display(" %0t    %b     %b", $time, D, Y);
+
+        // Test D2
+        D = 8'b00000100;
+        #10;
+        $display(" %0t    %b     %b", $time, D, Y);
+
+        // Test D3
+        D = 8'b00001000;
+        #10;
+        $display(" %0t    %b     %b", $time, D, Y);
+
+        // Test D4
+        D = 8'b00010000;
+        #10;
+        $display(" %0t    %b     %b", $time, D, Y);
+
+        // Test D5
+        D = 8'b00100000;
+        #10;
+        $display(" %0t    %b     %b", $time, D, Y);
+
+        // Test D6
+        D = 8'b01000000;
+        #10;
+        $display(" %0t    %b     %b", $time, D, Y);
+
+        // Test D7
+        D = 8'b10000000;
+        #10;
+        $display(" %0t    %b     %b", $time, D, Y);
+
+        // Test invalid input: no input active
+        D = 8'b00000000;
+        #10;
+        $display(" %0t    %b     %b", $time, D, Y);
+
+        // Test invalid input: multiple inputs active
+        D = 8'b00000110;
+        #10;
+        $display(" %0t    %b     %b", $time, D, Y);
+
+        $display("--------------------------------------");
+        $display("Simulation completed.");
+        $display("======================================");
+
+        $finish;
+    end
+
+endmodule
